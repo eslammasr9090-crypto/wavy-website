@@ -6,34 +6,46 @@ interface WavyLogoProps {
   className?: string;
 }
 
+const wavyAsset = (file: string) =>
+  `${import.meta.env.BASE_URL}assets/wavy_parts/${file}`;
+
+const MARK_W_URL = wavyAsset('mark_w.png');
+const WORD_WAVY_URL = wavyAsset('word_wavy.png');
+
 const PARTS = [
   {
-    src: '/assets/wavy_parts/mark_w.png',
+    id: 'mark_w',
+    src: MARK_W_URL,
     className: 'wavy-layer-w',
     depth: 1,
   },
   {
-    src: '/assets/wavy_parts/dot_large.png',
+    id: 'dot_large',
+    src: wavyAsset('dot_large.png'),
     className: 'wavy-layer-dot-large',
     depth: 1.9,
   },
   {
-    src: '/assets/wavy_parts/dot_med.png',
+    id: 'dot_med',
+    src: wavyAsset('dot_med.png'),
     className: 'wavy-layer-dot-med',
     depth: 2.4,
   },
   {
-    src: '/assets/wavy_parts/dot_small.png',
+    id: 'dot_small',
+    src: wavyAsset('dot_small.png'),
     className: 'wavy-layer-dot-small',
     depth: 2.9,
   },
   {
-    src: '/assets/wavy_parts/word_wavy.png',
+    id: 'word_wavy',
+    src: WORD_WAVY_URL,
     className: 'wavy-layer-word',
     depth: 1.35,
   },
   {
-    src: '/assets/wavy_parts/tagline_white.png',
+    id: 'tagline_white',
+    src: wavyAsset('tagline_white.png'),
     className: 'wavy-layer-tagline',
     depth: 0.7,
   },
@@ -131,7 +143,7 @@ export function WavyHeroLogo({ animationKey = 0, className = '' }: WavyLogoProps
         >
           {PARTS.map((part) => (
             <div
-              key={part.src}
+              key={part.id}
               className="pointer-events-none absolute inset-0"
               style={{
                 transform: `translate3d(${tilt.px * part.depth}px, ${tilt.py * part.depth}px, 0)`,
@@ -149,16 +161,16 @@ export function WavyHeroLogo({ animationKey = 0, className = '' }: WavyLogoProps
                   className="h-full w-full object-contain"
                 />
 
-                {part.src === '/assets/wavy_parts/mark_w.png' && (
+                {part.id === 'mark_w' && (
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 overflow-hidden"
                     style={{
-                      WebkitMaskImage: "url('/assets/wavy_parts/mark_w.png')",
+                      WebkitMaskImage: `url('${MARK_W_URL}')`,
                       WebkitMaskSize: 'contain',
                       WebkitMaskRepeat: 'no-repeat',
                       WebkitMaskPosition: 'center',
-                      maskImage: "url('/assets/wavy_parts/mark_w.png')",
+                      maskImage: `url('${MARK_W_URL}')`,
                       maskSize: 'contain',
                       maskRepeat: 'no-repeat',
                       maskPosition: 'center',
@@ -174,16 +186,16 @@ export function WavyHeroLogo({ animationKey = 0, className = '' }: WavyLogoProps
                   </div>
                 )}
 
-                {part.src === '/assets/wavy_parts/word_wavy.png' && (
+                {part.id === 'word_wavy' && (
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 overflow-hidden"
                     style={{
-                      WebkitMaskImage: "url('/assets/wavy_parts/word_wavy.png')",
+                      WebkitMaskImage: `url('${WORD_WAVY_URL}')`,
                       WebkitMaskSize: 'contain',
                       WebkitMaskRepeat: 'no-repeat',
                       WebkitMaskPosition: 'center',
-                      maskImage: "url('/assets/wavy_parts/word_wavy.png')",
+                      maskImage: `url('${WORD_WAVY_URL}')`,
                       maskSize: 'contain',
                       maskRepeat: 'no-repeat',
                       maskPosition: 'center',
@@ -214,7 +226,7 @@ export function WavyCompactMark({ className = '' }: { className?: string }) {
       className={`wavy-compact-hover inline-flex items-center gap-2 whitespace-nowrap shrink-0 select-none ${className}`}
     >
       <img
-        src="/assets/wavy_parts/mark_w.png"
+        src={MARK_W_URL}
         alt=""
         aria-hidden="true"
         draggable={false}
