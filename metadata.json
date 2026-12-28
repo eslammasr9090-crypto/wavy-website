@@ -1,0 +1,6 @@
+{
+  "name": "Wavy — Printing and Marketing",
+  "description": "شركة Wavy للطباعة والتسويق — كروت شخصية، هويات بصرية، بروفايلات شركات، لافتات، استيكرات، علب وتغليف، رول اب وطباعة ديجيتال.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
